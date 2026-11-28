@@ -17,6 +17,8 @@ trading (por ahora, small caps).
 - **Dashboard:** React + TypeScript (proyecto aparte en `dashboard/`), en Docker (`dashboard`),
   con parámetros editables, comparación con buy & hold, tabla de trades y gráfico de cada trade.
 
+**📈 Estrategias explicadas con trades reales y gráficos: [docs/STRATEGIES.md](docs/STRATEGIES.md)**
+
 ---
 
 ## Índice
@@ -54,6 +56,11 @@ stock_market_dataset/
 ├── docker-compose.yml            # servicios jobs + ofelia + api + dashboard
 ├── dashboard/                    # frontend React + Vite + TS (proyecto aparte, ver dashboard/README.md)
 ├── .dockerignore
+│
+├── docs/
+│   ├── STRATEGIES.md             # cada estrategia con un trade real y su gráfico
+│   ├── img/                      # gráficos PNG de los ejemplos
+│   └── make_strategy_charts.py   # genera los gráficos (pip install -r requirements-docs.txt)
 │
 ├── build_dataset.py              # descarga S3 → Parquet 1min + resamples (paralelo, reanudable)
 ├── download_flatfiles.py         # utilidad: listar / descargar .csv.gz crudos de S3

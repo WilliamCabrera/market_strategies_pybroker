@@ -1,0 +1,1 @@
+matplotlib==3.9.2   # solo para docs/make_strategy_charts.py (gráficos PNG de docs/STRATEGIES.md)
