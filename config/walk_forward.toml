@@ -1,0 +1,41 @@
+# Plan de backtest: 3 años de desarrollo con ventanas walk-forward (12 meses IS + 6 meses OOS, deslizando 6 meses)
+# y holdout final con todo lo posterior.
+# Generado con: python -m strategies.small_caps.walk_forward --start 2021-12-01 --dev-years 3 --is-months 12 --oos-months 6 --step-months 6
+# Se puede editar a mano; los datos no se tocan.
+
+# Zona de desarrollo: pruebas y optimización (ventanas walk-forward de abajo)
+[development]
+start = 2021-12-01
+end   = 2024-11-30
+
+# Fuera de muestra final: no se usa para optimizar. Sin `end` = hasta el último día descargado
+[holdout]
+start = 2024-12-01
+
+[[window]]
+id = "W01"
+is_start  = 2021-12-01
+is_end    = 2022-11-30
+oos_start = 2022-12-01
+oos_end   = 2023-05-31
+
+[[window]]
+id = "W02"
+is_start  = 2022-06-01
+is_end    = 2023-05-31
+oos_start = 2023-06-01
+oos_end   = 2023-11-30
+
+[[window]]
+id = "W03"
+is_start  = 2022-12-01
+is_end    = 2023-11-30
+oos_start = 2023-12-01
+oos_end   = 2024-05-31
+
+[[window]]
+id = "W04"
+is_start  = 2023-06-01
+is_end    = 2024-05-31
+oos_start = 2024-06-01
+oos_end   = 2024-11-30

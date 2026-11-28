@@ -1,0 +1,36 @@
+# Holdouts pybroker que mantiene al día la automatización diaria (make holdout-update / daily-run).
+#
+# Cada [[job]] es un script pybroker que se relanza con `--phase holdout` cuando a su holdout le
+# faltan días descargados (fila HOLDOUT del summary con `end` < último día descargado). Si está al
+# día, no se corre. El holdout se recalcula entero (no se añaden días sueltos), así el resultado es
+# idéntico al de un backtest; solo se reescriben HOLDOUT_py_broker.parquet y la fila HOLDOUT del
+# summary: las ventanas IS/OOS no se tocan.
+#
+#   module : módulo Python del script (python -m <module>)
+#   args   : argumentos del script (sin --phase); deben ser los mismos con los que se generó
+#   check  : qué filas HOLDOUT del summary miran si está al día
+#            small_caps -> las combinaciones de config/small_caps_strategies.toml de `strategies`
+#            futures    -> strategy = `strategy` y params que empiezan por `params_prefix`
+
+[[job]]
+name = "small_caps"
+module = "strategies.small_caps.py_broker.backtest_py_broker"
+args = ["--strategy", "vertical_spike_py_broker", "gap_and_crap_py_broker"]
+check = "small_caps"
+strategies = ["vertical_spike_py_broker", "gap_and_crap_py_broker"]
+
+[[job]]
+name = "orb TQQQ"
+module = "strategies.futures.orb_py_broker"
+args = ["--ticker", "TQQQ"]               # todos los rangos, 09:30, última entrada 13:00, cierre 15:59
+check = "futures"
+strategy = "orb_py_broker"
+params_prefix = "TQQQ_range"
+
+[[job]]
+name = "noise_band TQQQ"
+module = "strategies.futures.noise_band_py_broker"
+args = ["--ticker", "TQQQ", "--lookback", "14"]   # entrada touch, salida minute (defectos)
+check = "futures"
+strategy = "noise_band_py_broker"
+params_prefix = "TQQQ_lb14"

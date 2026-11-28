@@ -1,0 +1,25 @@
+# Estrategias de big caps (pybroker): python -m strategies.big_caps.mean_reversion_py_broker
+#
+# Cada línea de `params` es una ejecución completa:
+#   gap        : |gap| mínimo en % del open de 09:30 sobre el cierre previo (arriba o abajo)
+#   atr_factor : stop = entrada ± atr_factor * ATR(5 velas del timeframe)
+# `timeframes`: se corre cada combinación en cada timeframe (minutos que dividan 09:30: 1, 2, 3,
+# 5, 6, 10, 15, 30). TF=... en make (o --timeframe) lo sustituye.
+#
+# Resultados: strategies/big_caps/results/<modo>/mean_reversion_py_broker/gap<G>_atr<K>/<tf>/
+
+[filters]            # universo "big caps": se mide con el día de trading ANTERIOR (sin lookahead)
+min_price = 10.0                  # cierre previo >= 10 $
+# min_dollar_volume = 100_000_000 # volumen en $ de la sesión previa (desactivado por ahora)
+
+[execution]
+workers = 6
+
+[[run]]
+strategy = "mean_reversion"
+timeframes = ["3min"]
+params = [
+  { gap = 3.5, atr_factor = 1.5 },
+  { gap = 3.5, atr_factor = 2 },
+  { gap = 3.5, atr_factor = 2.5 },
+]

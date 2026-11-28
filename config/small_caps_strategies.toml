@@ -1,0 +1,56 @@
+# Estrategias de small caps, todas con pybroker (make py-broker-day / backtest / holdout-update).
+#
+# Cada [[run]] es la base de una o más estrategias pybroker (strategies/small_caps/py_broker/
+# registry_py_broker.py: vertical_spike -> vertical_spike_py_broker, etc.); cada línea de `params` es una ejecución completa con
+# esos parámetros. Todos los porcentajes en % (35 = 35 %).
+#   gap    : umbral de gap sobre el cierre previo (gap_percentage)
+#   risk   : distancia del stop loss (risk_prct)
+#   target : distancia del take profit (target_prct). Omitir o "eod" = sin target.
+#   ibs    : (opcional) además IBS de la vela de la señal < ibs (0-1).
+# Cada [[run]] puede llevar `timeframe = "15min"`; si no, usa [execution].timeframe.
+# TF=... en make (o --timeframe) lo sustituye para todas las combinaciones.
+#
+# Resultados: strategies/small_caps/results/<modo>/<estrategia>_py_broker/gap<G>_risk<R>_tp<T>[_ibs<I>]/<timeframe>/
+
+[filters]           # pre-filtro de candidatos (común a todas las ejecuciones)
+min_price = 1.0
+max_price = 20.0
+
+[execution]
+batch_size = 10     # tickers cargados en memoria por lote
+workers = 6         # procesos en paralelo
+timeframe = "15min" # timeframe de las estrategias (1min solo se usa para el contexto: HOD, premarket high y sus horas)
+
+[[run]]
+strategy = "vertical_spike"
+params = [
+  { gap = 50, risk = 35, target = 100 },
+  { gap = 50, risk = 40, target = 100 },
+]
+
+[[run]]
+strategy = "gap_and_crap"
+params = [
+  { gap = 30, risk = 35 },               # sin target: salida EOD,
+  { gap = 50, risk = 40, target = 100 },
+]
+
+[[run]]
+strategy = "candle_spike"   # candle_spike_py_broker: gap = rango mínimo de UNA vela, (high/low - 1) en %
+params = [
+  { gap = 500, risk = 35 },              # sin target: hold hasta EOD (15:50)
+]
+
+[[run]]
+strategy = "vertical_spike_hod"   # vertical_spike_hod_py_broker: stop = mín(entry + risk %, HOD + 5 %)
+params = [
+  { gap = 50, risk = 35, target = 100 },
+]
+
+[[run]]
+strategy = "vertical_spike_hod_ibs"   # vertical_spike_hod_ibs_py_broker: gap + IBS < ibs; stop = mín(entry + risk %, HOD + 5 %)
+params = [
+  { gap = 40, risk = 35, target = 100, ibs = 0.2 },
+  { gap = 40, risk = 35, target = 100, ibs = 0.3 },
+  { gap = 40, risk = 35, target = 100, ibs = 0.4 },
+]

@@ -1,0 +1,26 @@
+# --- datos y resultados generados (mucho espacio; se regeneran con make / los scripts)
+data/
+**/results/
+charts/
+logs/
+*.parquet
+*.csv.gz
+
+# --- secretos
+.env
+.env.*
+
+# --- Python
+.venv/
+__pycache__/
+*.pyc
+
+# --- dashboard (Node)
+node_modules/
+dashboard/dist/
+*.tsbuildinfo
+
+# --- editor / SO
+.vscode/
+.idea/
+.DS_Store
